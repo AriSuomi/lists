@@ -490,8 +490,7 @@ inline lwl_DlListNode * lwl_dlListPeekNext(
 
 	lwl__portAssert(pNode != NULL);
 
-	bool isInList = lwl_dlListIsNodeInList(pNode);
-	if (isInList && (pNode->pNext != &pList->sentinel)) {
+	if (pNode->pNext != &pList->sentinel) {
 		pNext = pNode->pNext;
 	}
 
