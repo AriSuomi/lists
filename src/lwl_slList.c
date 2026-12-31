@@ -49,7 +49,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-#include "lwl/lwl_port.h"
+#include "lwl_port.h"
 #include "lwl/lwl_slList.h"
 
 /*******************************************************************************

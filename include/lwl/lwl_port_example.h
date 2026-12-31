@@ -1,8 +1,19 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_port.h
+ * 	\file	lwl_port_example.h
  *
- * 	\brief	Header file for LwL porting macros.
+ * 	\brief	Example of the LwL porting header file.
+ *
+ * 	\details	The library does not contain the lwl_port.h file that it includes.
+ * 				Copy this file to the project that uses the library, rename the
+ * 				copy to lwl_port.h and modify it if needed. The directory of the
+ * 				copy must be in the include path when compiling the library and
+ * 				the code using it.
+ *
+ * 				The file must define the following:
+ * 				- lwl__portAssert()
+ * 				- LWL_PORT_NODE_ALIGNMENT
+ * 				- lwl__portClz16()
  *
  ******************************************************************************/
 /*
@@ -77,8 +88,7 @@
  * AVR. A too small value is always safe, a too large one is not. RISC-V uses 4
  * for both the 32-bit and the 64-bit variants.
  *
- * Define before including the library headers to override. Define as 1 when
- * nodes are placed in packed structures.
+ * Set to 1 when nodes are placed in packed structures.
  */
 #ifndef LWL_PORT_NODE_ALIGNMENT
 #	if defined(__x86_64__) || defined(_M_X64) || \

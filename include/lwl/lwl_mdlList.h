@@ -54,7 +54,7 @@
 #include <stdbool.h>
 #include <limits.h>
 
-#include "lwl/lwl_port.h"
+#include "lwl_port.h"
 #include "lwl/lwl_dlList.h"
 #include "lwl/lwl_mdlListTypes.h"
 
