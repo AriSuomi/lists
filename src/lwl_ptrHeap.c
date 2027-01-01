@@ -336,7 +336,8 @@ static inline lwl_PtrHeapNode ** lwl__ptrHeapGetLastSlot(
 	 */
 	uint_fast8_t  leadingZeroes = lwl__portClz16(nodeCount);
 	uint_fast8_t  depth = (uint_fast8_t)(15U - leadingZeroes);
-	uint_fast16_t path = (uint_fast16_t)nodeCount << leadingZeroes;
+	uint_fast16_t path =
+		(uint_fast16_t)((unsigned int)nodeCount << leadingZeroes);
 
 	lwl_PtrHeapNode ** ppSlot = &pHeap->pRoot;
 	lwl_PtrHeapNode *  pParent = &lwl__ptrHeapRootParent;
