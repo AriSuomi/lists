@@ -65,7 +65,7 @@
  * The node color is stored in the lowest bit of the parent pointer when nodes
  * are aligned so that the bit is always zero in node pointers.
  */
-#define LWL__RB_COLOR_IN_PARENT (LWL_PORT_NODE_ALIGNMENT >= 2)
+#define LWL__RB_COLOR_IN_PARENT (LWL_PORT_NODE_ALIGNMENT >= 2U)
 
 /*******************************************************************************
 ;

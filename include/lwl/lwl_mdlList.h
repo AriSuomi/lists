@@ -116,7 +116,7 @@ inline void lwl_mdlListInit(
 	lwl__portAssert(pDlLists != NULL);
 
 	if ((listCount > 0U) && (listCount <= sizeof(uint16_t) * CHAR_BIT)) {
-		for (uint8_t listIdx = 0; listIdx < listCount; listIdx++) {
+		for (uint8_t listIdx = 0U; listIdx < listCount; listIdx++) {
 			lwl_dlListInit(&pDlLists[listIdx]);
 		}
 

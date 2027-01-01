@@ -97,13 +97,13 @@
 #ifndef LWL_PORT_NODE_ALIGNMENT
 #	if defined(__x86_64__) || defined(_M_X64) || \
 		defined(__aarch64__) || defined(_M_ARM64)
-#		define LWL_PORT_NODE_ALIGNMENT 8
+#		define LWL_PORT_NODE_ALIGNMENT 8U
 #	elif defined(__i386__) || defined(_M_IX86) || \
 		defined(__arm__) || defined(_M_ARM) ||     \
 		defined(__riscv)
-#		define LWL_PORT_NODE_ALIGNMENT 4
+#		define LWL_PORT_NODE_ALIGNMENT 4U
 #	else
-#		define LWL_PORT_NODE_ALIGNMENT 1
+#		define LWL_PORT_NODE_ALIGNMENT 1U
 #	endif
 #endif
 
