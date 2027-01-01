@@ -52,7 +52,6 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
-#include <limits.h>
 
 #include "lwl_port.h"
 #include "lwl/lwl_dlList.h"
@@ -63,6 +62,11 @@
 ;	D E F I N E S
 ;
 ;-----------------------------------------------------------------------------*/
+
+/**
+ * Maximum number of lists. Each list has one bit in the 16-bit list map.
+ */
+#define LWL__MDLLIST_MAX_LISTS 16U
 
 /*******************************************************************************
 ;
@@ -115,7 +119,7 @@ inline void lwl_mdlListInit(
 	lwl__portAssert(pMdlList != NULL);
 	lwl__portAssert(pDlLists != NULL);
 
-	if ((listCount > 0U) && (listCount <= sizeof(uint16_t) * CHAR_BIT)) {
+	if ((listCount > 0U) && (listCount <= LWL__MDLLIST_MAX_LISTS)) {
 		for (uint8_t listIdx = 0U; listIdx < listCount; listIdx++) {
 			lwl_dlListInit(&pDlLists[listIdx]);
 		}
@@ -153,14 +157,14 @@ inline bool lwl_mdlListInsert(
 
 	bool wasInserted = false;
 
-	if (listIdx < sizeof(uint16_t) * CHAR_BIT) {
+	if (listIdx < LWL__MDLLIST_MAX_LISTS) {
 		wasInserted = lwl_dlListPushLast(
 			&pMdlList->pLists[listIdx],
 			&pNew->dlListNode
 		);
 
 		if (wasInserted) {
-			pMdlList->listMap |= (uint16_t)(1U << listIdx);
+			pMdlList->listMap |= (uint16_t)((uint16_t)1U << listIdx);
 		}
 
 	} else {
@@ -237,7 +241,8 @@ inline bool lwl_mdlListRemove(
 
 	// Get the neighbors before the node is unlinked.
 	lwl_DlListNode * pPrev = lwl_dlListGetPrevLink(&pNode->dlListNode);
-	lwl_DlListNode * pNext = lwl_dlListGetNextLink(&pNode->dlListNode);
+
+	const lwl_DlListNode * pNext = lwl_dlListGetNextLink(&pNode->dlListNode);
 
 	bool wasRemoved = lwl_dlListRemove(&pNode->dlListNode);
 
@@ -254,7 +259,7 @@ inline bool lwl_mdlListRemove(
 		ptrdiff_t listIdx = (lwl_DlList *)pPrev - pMdlList->pLists;
 		lwl__portAssert(
 			(listIdx >= 0) &&
-			(listIdx < (ptrdiff_t)(sizeof(uint16_t) * CHAR_BIT))
+			(listIdx < (ptrdiff_t)LWL__MDLLIST_MAX_LISTS)
 		);
 
 		pMdlList->listMap &= (uint16_t)(~(1U << (unsigned int)listIdx));
@@ -281,7 +286,7 @@ static inline lwl_MdlListNode * lwl_mdlListPeekFirst(
 
 	uint16_t listMap = pMdlList->listMap;
 	if (listMap != 0U) {
-		const size_t maxIdx = (sizeof(listMap) * CHAR_BIT) - 1U;
+		const size_t maxIdx = LWL__MDLLIST_MAX_LISTS - 1U;
 
 		uint_fast8_t listIdx = (uint_fast8_t)(maxIdx - lwl__portClz16(listMap));
 
@@ -311,7 +316,7 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 
 	uint16_t listMap = pMdlList->listMap;
 	if (listMap != 0U) {
-		const size_t maxIdx = (sizeof(listMap) * CHAR_BIT) - 1U;
+		const size_t maxIdx = LWL__MDLLIST_MAX_LISTS - 1U;
 
 		uint_fast8_t listIdx = (uint_fast8_t)(maxIdx - lwl__portClz16(listMap));
 
@@ -322,9 +327,10 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 		 * sentinel. Check it before popping, so that the links are read only
 		 * once.
 		 */
-		lwl_DlListNode * pFirst = lwl_dlListGetNextLink(&pList->sentinel);
-		lwl_DlListNode * pSecond = lwl_dlListGetNextLink(pFirst);
-		bool			 isLast = (pSecond == &pList->sentinel);
+		const lwl_DlListNode * pFirst = lwl_dlListGetNextLink(&pList->sentinel);
+		const lwl_DlListNode * pSecond = lwl_dlListGetNextLink(pFirst);
+
+		bool isLast = (pSecond == &pList->sentinel);
 
 		pNode = (lwl_MdlListNode *)lwl_dlListPopFirst(pList);
 
