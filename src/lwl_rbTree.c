@@ -70,11 +70,11 @@
  * are not available before C11.
  */
 typedef struct {
-	char		   c;
+	char		   singleChar;
 	lwl_RbTreeNode node;
 } lwl__RbAlignCheck;
 
-typedef char lwl__rbNodeAlignmentMatchesPort[(offsetof(lwl__RbAlignCheck, node) >= LWL_PORT_NODE_ALIGNMENT) ? 1 : -1];
+typedef char lwl__RbNodeAlignmentMatchesPort[(offsetof(lwl__RbAlignCheck, node) >= LWL_PORT_NODE_ALIGNMENT) ? 1 : -1];
 #endif
 
 /*******************************************************************************
