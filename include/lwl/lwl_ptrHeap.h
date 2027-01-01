@@ -138,7 +138,7 @@ void lwl__ptrHeapMoveInternal(
 
 bool lwl_ptrHeapInsert(
 	lwl_PtrHeap *		   pHeap,
-	lwl_PtrHeapNode *	   pNew,
+	lwl_PtrHeapNode *	   pNewNode,
 	const lwl_PtrHeapCmp * pCmp
 );
 

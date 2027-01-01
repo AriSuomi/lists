@@ -90,7 +90,7 @@ extern inline void lwl_mdlListInit(
 
 extern inline bool lwl_mdlListInsert(
 	lwl_MdlList *	  pMdlList,
-	lwl_MdlListNode * pNewNode,
+	lwl_MdlListNode * pNew,
 	uint8_t			  listIdx
 );
 
