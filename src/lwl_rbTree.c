@@ -55,6 +55,14 @@
 ;
 ;-----------------------------------------------------------------------------*/
 
+#if LWL__RB_COLOR_IN_PARENT
+/**
+ * Nonzero if tree nodes are aligned at least as much as the port claims.
+ */
+#	define LWL__RB_IS_NODE_ALIGNED \
+		(offsetof(lwl__RbAlignCheck, node) >= LWL_PORT_NODE_ALIGNMENT)
+#endif
+
 /*******************************************************************************
 ;
 ;	T Y P E S
@@ -74,7 +82,7 @@ typedef struct {
 	lwl_RbTreeNode node;
 } lwl__RbAlignCheck;
 
-typedef char lwl__RbNodeAlignmentMatchesPort[(offsetof(lwl__RbAlignCheck, node) >= LWL_PORT_NODE_ALIGNMENT) ? 1 : -1];
+typedef char lwl__RbNodeAlignmentMatchesPort[LWL__RB_IS_NODE_ALIGNED ? 1 : -1];
 #endif
 
 /*******************************************************************************

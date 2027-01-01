@@ -81,7 +81,7 @@ struct lwl__slListNode {
  */
 typedef struct {
 	lwl_SlListNode	 sentinel; /**< Sentinel node with first node pointer. 	*/
-	lwl_SlListNode * pLast;	   /**< Pointer to last node.						*/
+	lwl_SlListNode * pLast;	   /**< Pointer to last node.					*/
 } lwl_SlList;
 
 /** ****************************************************************************

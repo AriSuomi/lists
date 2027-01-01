@@ -115,7 +115,7 @@ inline void lwl_mdlListInit(
 	lwl__portAssert(pMdlList != NULL);
 	lwl__portAssert(pDlLists != NULL);
 
-	if (listCount > 0U && listCount <= sizeof(uint16_t) * CHAR_BIT) {
+	if ((listCount > 0U) && (listCount <= sizeof(uint16_t) * CHAR_BIT)) {
 		for (uint8_t listIdx = 0; listIdx < listCount; listIdx++) {
 			lwl_dlListInit(&pDlLists[listIdx]);
 		}
@@ -252,7 +252,10 @@ inline bool lwl_mdlListRemove(
 		 * the list index. Clear the bit in the list map.
 		 */
 		ptrdiff_t listIdx = (lwl_DlList *)pPrev - pMdlList->pLists;
-		lwl__portAssert((listIdx >= 0) && (listIdx < (ptrdiff_t)(sizeof(uint16_t) * CHAR_BIT)));
+		lwl__portAssert(
+			(listIdx >= 0) &&
+			(listIdx < (ptrdiff_t)(sizeof(uint16_t) * CHAR_BIT))
+		);
 
 		pMdlList->listMap &= (uint16_t)(~(1U << (unsigned int)listIdx));
 	}
@@ -278,7 +281,9 @@ static inline lwl_MdlListNode * lwl_mdlListPeekFirst(
 
 	uint16_t listMap = pMdlList->listMap;
 	if (listMap != 0U) {
-		uint_fast8_t listIdx = (uint_fast8_t)(((sizeof(listMap) * CHAR_BIT) - 1U) - lwl__portClz16(listMap));
+		const size_t maxIdx = (sizeof(listMap) * CHAR_BIT) - 1U;
+
+		uint_fast8_t listIdx = (uint_fast8_t)(maxIdx - lwl__portClz16(listMap));
 
 		pFirst = (lwl_MdlListNode *)lwl_dlListPeekFirst(
 			&pMdlList->pLists[listIdx]
@@ -306,7 +311,10 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 
 	uint16_t listMap = pMdlList->listMap;
 	if (listMap != 0U) {
-		uint_fast8_t listIdx = (uint_fast8_t)(((sizeof(listMap) * CHAR_BIT) - 1U) - lwl__portClz16(listMap));
+		const size_t maxIdx = (sizeof(listMap) * CHAR_BIT) - 1U;
+
+		uint_fast8_t listIdx = (uint_fast8_t)(maxIdx - lwl__portClz16(listMap));
+
 		lwl_DlList * pList = &pMdlList->pLists[listIdx];
 
 		/*
@@ -315,7 +323,8 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 		 * once.
 		 */
 		lwl_DlListNode * pFirst = lwl_dlListGetNextLink(&pList->sentinel);
-		bool			 isLast = (lwl_dlListGetNextLink(pFirst) == &pList->sentinel);
+		lwl_DlListNode * pSecond = lwl_dlListGetNextLink(pFirst);
+		bool			 isLast = (pSecond == &pList->sentinel);
 
 		pNode = (lwl_MdlListNode *)lwl_dlListPopFirst(pList);
 

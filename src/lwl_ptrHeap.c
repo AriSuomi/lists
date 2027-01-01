@@ -191,7 +191,7 @@ bool lwl_ptrHeapInsert(
 	bool wasInserted = false;
 	bool isInHeap = lwl_ptrHeapIsNodeInHeap(pNewNode);
 
-	if (!isInHeap && pHeap->nodeCount < 0xFFFFU) {
+	if (!isInHeap && (pHeap->nodeCount < 0xFFFFU)) {
 		/*
 		 * The node is not yet in a heap. Continue with the insert.
 		 */
@@ -313,7 +313,8 @@ bool lwl_ptrHeapRemove(
  * 				returned pointer does not have to point to a node yet, so
  * 				incrementing the node count first gives the next free spot.
  * 				It is inline because GCC does not inline it into its two
- * 				callers otherwise, which costs a call on every insert and remove.
+ * 				callers otherwise, which costs a call on every insert and
+ * 				remove.
  *
  ******************************************************************************/
 static inline lwl_PtrHeapNode ** lwl__ptrHeapGetLastSlot(
@@ -530,8 +531,9 @@ static void lwl__ptrHeapMoveTowardsRoot(
 	 * heap.
 	 */
 	while (
-		pNode->pParent != &lwl__ptrHeapRootParent &&
-		pCmpFn(pNode, pNode->pParent, pCmpParam)) {
+		(pNode->pParent != &lwl__ptrHeapRootParent) &&
+		pCmpFn(pNode, pNode->pParent, pCmpParam)
+	) {
 		lwl__ptrHeapSwapAdjacentNodes(pHeap, pNode->pParent, pNode);
 	}
 }
@@ -570,7 +572,7 @@ static void lwl__ptrHeapMoveTowardsLeaves(
 
 		lwl_PtrHeapNode * pRight = pNode->pRight;
 		if (
-			pRight != NULL &&
+			(pRight != NULL) &&
 			pCmpFn(pRight, pFirst, pCmpParam)
 		) {
 			/*
@@ -618,7 +620,7 @@ void lwl__ptrHeapMoveInternal(
 	 * Check if the node needs to be moved up or down in the heap.
 	 */
 	if (
-		pParent == &lwl__ptrHeapRootParent ||
+		(pParent == &lwl__ptrHeapRootParent) ||
 		pCmp->pCmpFn(pParent, pNode, pCmp->pCmpParam)
 	) {
 		lwl__ptrHeapMoveTowardsLeaves(pHeap, pNode, pCmp);

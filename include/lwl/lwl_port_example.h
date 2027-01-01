@@ -4,11 +4,11 @@
  *
  * 	\brief	Example of the LwL porting header file.
  *
- * 	\details	The library does not contain the lwl_port.h file that it includes.
- * 				Copy this file to the project that uses the library, rename the
- * 				copy to lwl_port.h and modify it if needed. The directory of the
- * 				copy must be in the include path when compiling the library and
- * 				the code using it.
+ * 	\details	The library does not contain the lwl_port.h file that it
+ * 				includes. Copy this file to the project that uses the library,
+ * 				rename the copy to lwl_port.h and modify it if needed. The
+ * 				directory of the copy must be in the include path when compiling
+ * 				the library and the code using it.
  *
  * 				The file must define the following:
  * 				- lwl__portAssert()

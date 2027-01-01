@@ -159,7 +159,7 @@ bool lwl_slListRemove(
 		lwl_SlListNode * pPrevListNode = &pList->sentinel;
 		lwl_SlListNode * pListNode = pList->sentinel.pNext;
 
-		while (pListNode != pNode && pListNode != &pList->sentinel) {
+		while ((pListNode != pNode) && (pListNode != &pList->sentinel)) {
 			pPrevListNode = pListNode;
 			pListNode = pListNode->pNext;
 		}
