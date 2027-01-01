@@ -65,6 +65,10 @@
 #include <stdbool.h>
 #include <limits.h>
 
+#if defined(_MSC_VER) && !defined(__clang__)
+#	include <intrin.h>
+#endif
+
 /*******************************************************************************
 ;
 ;	D E F I N E S
@@ -120,6 +124,7 @@
 ;	F U N C T I O N S
 ;
 ;-----------------------------------------------------------------------------*/
+
 /* clang targeting MSVC defines _MSC_VER but not __GNUC__ */
 #if defined(__GNUC__) || defined(__clang__)
 /** ****************************************************************************
@@ -146,8 +151,6 @@ static inline uint8_t lwl__portClz16(
 }
 
 #elif defined(_MSC_VER)
-#	include <intrin.h>
-
 /** ****************************************************************************
  *
  * \brief		Count leading zeroes from 16-bit value.
