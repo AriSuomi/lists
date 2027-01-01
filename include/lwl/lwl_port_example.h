@@ -147,7 +147,9 @@ static inline uint8_t lwl__portClz16(
 #elif defined(_MSC_VER)
 #	include <intrin.h>
 
-static __forceinline uint8_t lwl__portClz16(unsigned short num) {
+static __forceinline uint8_t lwl__portClz16(
+	unsigned short num
+) {
 	lwl__portAssert(num != 0U);
 
 	unsigned long idx;
