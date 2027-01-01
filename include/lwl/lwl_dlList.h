@@ -571,6 +571,7 @@ inline void lwl__dlListInsertBack(
 		 * belongs after the last node.
 		 */
 		lwl_DlListNode * pLast = pList->sentinel.pPrev;
+
 		pNewNode->pNext = &pList->sentinel;
 		pNewNode->pPrev = pLast;
 		pLast->pNext = pNewNode;

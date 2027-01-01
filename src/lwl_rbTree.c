@@ -290,6 +290,7 @@ void lwl_rbTreeRemoveNode(
 			 * handled here without calling the fixup function.
 			 */
 			lwl__rbNodeSetColor(pFixupNode, LWL__RBCOLOR_BLACK);
+
 		} else {
 			lwl__rbTreeRemoveFixup(pTree, pFixupNode, pFixupParent);
 		}

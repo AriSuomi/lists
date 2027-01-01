@@ -103,6 +103,7 @@ struct lwl__rbTreeNode {
 	uintptr_t		 parentColor; // Parent pointer, color in the lowest bit
 	lwl_RbTreeNode * children[LWL__RBDIR_COUNT];
 };
+
 #else
 struct lwl__rbTreeNode {
 	lwl__RbNodeColor color;
@@ -181,6 +182,7 @@ inline lwl_RbTreeNode * lwl__rbNodeGetParent(
 ) {
 #if LWL__RB_COLOR_IN_PARENT
 	return (lwl_RbTreeNode *)(pNode->parentColor & ~(uintptr_t)1U);
+
 #else
 	return pNode->pParent;
 #endif
@@ -200,6 +202,7 @@ inline lwl__RbNodeColor lwl__rbNodeGetColor(
 ) {
 #if LWL__RB_COLOR_IN_PARENT
 	return (lwl__RbNodeColor)(pNode->parentColor & 1U);
+
 #else
 	return pNode->color;
 #endif
@@ -219,6 +222,7 @@ inline void lwl__rbNodeSetParent(
 ) {
 #if LWL__RB_COLOR_IN_PARENT
 	pNode->parentColor = (uintptr_t)pParent | (pNode->parentColor & 1U);
+
 #else
 	pNode->pParent = pParent;
 #endif
@@ -239,6 +243,7 @@ inline void lwl__rbNodeSetColor(
 #if LWL__RB_COLOR_IN_PARENT
 	pNode->parentColor =
 		(pNode->parentColor & ~(uintptr_t)1U) | (uintptr_t)color;
+
 #else
 	pNode->color = color;
 #endif
@@ -260,6 +265,7 @@ inline void lwl__rbNodeSetParentColor(
 ) {
 #if LWL__RB_COLOR_IN_PARENT
 	pNode->parentColor = (uintptr_t)pParent | (uintptr_t)color;
+
 #else
 	pNode->pParent = pParent;
 	pNode->color = color;

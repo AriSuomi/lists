@@ -333,6 +333,7 @@ inline lwl_HeapNode * lwl_heapPopFirst(
 
 	lwl_HeapNode * pRoot = pHeap->pElements[0];
 	lwl_HeapNode * pLastNode = lwl__heapRemoveLastNode(pHeap);
+
 	pRoot->heapIdx = LWL__HEAP_INV_IDX;
 
 	if (pRoot != pLastNode) {

@@ -358,6 +358,7 @@ static inline lwl_PtrHeapNode ** lwl__ptrHeapGetLastSlot(
 			} else {
 				pParent = pParent->pRight;
 			}
+
 			depth--;
 		}
 

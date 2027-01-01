@@ -144,6 +144,7 @@ static inline uint8_t lwl__portClz16(
 
 	return (uint8_t)(leadingZeroes - (sizeof(unsigned int) * CHAR_BIT - 16U));
 }
+
 #elif defined(_MSC_VER)
 #	include <intrin.h>
 
@@ -154,8 +155,10 @@ static __forceinline uint8_t lwl__portClz16(
 
 	unsigned long idx;
 	_BitScanReverse(&idx, num);
+
 	return (uint8_t)(15U - idx);
 }
+
 #else
 /** ****************************************************************************
  *
