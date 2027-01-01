@@ -67,6 +67,9 @@
 ;
 ;-----------------------------------------------------------------------------*/
 
+/**
+ * Forward declaration of type used by each heap node.
+ */
 typedef struct lwl__ptrHeapNode lwl_PtrHeapNode;
 
 /**
@@ -88,10 +91,10 @@ typedef struct {
 
 /** ****************************************************************************
  *
- * \brief	Function type used for node compare functions.
+ * \brief		Function type used for node compare functions.
  *
  * \param[in]	pNode1	Pointer to the first node.
- * \param[in]	pNode2 	Pointer to the second node.
+ * \param[in]	pNode2	Pointer to the second node.
  * \param[in]	pParam	Pointer to comparison parameter.
  *
  * \retval		true	The first node should be before the second node.
@@ -171,7 +174,7 @@ inline bool lwl_ptrHeapIsNodeInHeap(
  * 							heap sorted in the correct order.
  *
  * \retval		true		The node was moved.
- * \retval 		false		The node was not moved. The supplied node is not
+ * \retval		false		The node was not moved. The supplied node is not
  * 							in any heap.
  *
  * \details		This function should be called if a node has been modified in a
@@ -212,7 +215,7 @@ inline lwl_PtrHeapNode * lwl_ptrHeapPeekFirst(
  *
  * \brief		Pops the first node of the heap.
  *
- * \param		pHeap 		Pointer to a heap.
+ * \param		pHeap		Pointer to a heap.
  * \param[in]	pCmp		Pointer to node comparison information.
  *
  * \return		Pointer to the popped node. NULL if the heap was empty.

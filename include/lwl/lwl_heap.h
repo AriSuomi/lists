@@ -81,7 +81,7 @@ typedef uint16_t lwl_HeapIdx;
  * Type used by each heap node.
  */
 typedef struct {
-	lwl_HeapIdx heapIdx;
+	lwl_HeapIdx heapIdx; /**< Index of the node in the heap array. */
 } lwl_HeapNode;
 
 /**
@@ -98,7 +98,7 @@ typedef struct {
  * \brief		Function type used for node compare functions.
  *
  * \param[in]	pNode1	Pointer to the first node.
- * \param[in]	pNode2 	Pointer to the second node.
+ * \param[in]	pNode2	Pointer to the second node.
  * \param[in]	pParam	Pointer to comparison parameter.
  *
  * \retval		true	The first node should be before the second node.
@@ -284,7 +284,7 @@ inline lwl_HeapNode * lwl_heapPeekFirst(
  *
  * \brief		Remove the last node from the heap.
  *
- * \param		pHeap 		Pointer to the heap.
+ * \param		pHeap		Pointer to the heap.
  *
  * \return		Pointer to the removed node.
  *
@@ -313,7 +313,7 @@ inline lwl_HeapNode * lwl__heapRemoveLastNode(
  *
  * \brief		Pop the first node.
  *
- * \param		pHeap 		Pointer to the heap.
+ * \param		pHeap		Pointer to the heap.
  * \param[in]	pCmp		Pointer to node comparison information.
  *
  * \return		Pointer to the popped node. NULL if the heap was empty.
@@ -351,7 +351,7 @@ inline lwl_HeapNode * lwl_heapPopFirst(
  *
  * \brief		Quickly store a node pointer to the heap.
  *
- * \param 		pHeap		Pointer to a heap.
+ * \param		pHeap		Pointer to a heap.
  * \param[in]	pNode		The pointer that should be stored.
  *
  * \details		This function can be used to store one node pointer to the heap
@@ -376,7 +376,7 @@ inline void lwl_heapStorePtr(
  *
  * \brief		Get the pointer stored with lwl_heapStorePtr().
  *
- * \param[in] 	pHeap		Pointer to a heap.
+ * \param[in]	pHeap		Pointer to a heap.
  *
  * \return		The stored pointer.
  *

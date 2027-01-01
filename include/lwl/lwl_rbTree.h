@@ -90,6 +90,9 @@ typedef enum {
 	LWL__RBCOLOR_BLACK
 } lwl__RbNodeColor;
 
+/**
+ * Forward declaration of type used by each tree node.
+ */
 typedef struct lwl__rbTreeNode lwl_RbTreeNode;
 
 /**
@@ -100,14 +103,22 @@ typedef struct lwl__rbTreeNode lwl_RbTreeNode;
  */
 #if LWL__RB_COLOR_IN_PARENT
 struct lwl__rbTreeNode {
-	uintptr_t		 parentColor; // Parent pointer, color in the lowest bit
+	uintptr_t parentColor; /**< Parent, color in the lowest bit. */
+
+	/**
+	 * Pointers to the left and right child.
+	 */
 	lwl_RbTreeNode * children[LWL__RBDIR_COUNT];
 };
 
 #else
 struct lwl__rbTreeNode {
-	lwl__RbNodeColor color;
-	lwl_RbTreeNode * pParent;
+	lwl__RbNodeColor color;	  /**< Color of the node. */
+	lwl_RbTreeNode * pParent; /**< Pointer to the parent node. */
+
+	/**
+	 * Pointers to the left and right child.
+	 */
 	lwl_RbTreeNode * children[LWL__RBDIR_COUNT];
 };
 #endif
@@ -125,7 +136,7 @@ typedef struct {
  * \brief	Function type used for node compare functions.
  *
  * \param	pNode1	Pointer to the first node.
- * \param	pNode2 	Pointer to the second node.
+ * \param	pNode2	Pointer to the second node.
  * \param	pParam	Pointer to comparison parameter.
  *
  * \retval	true	The first node should be before the second node.
@@ -381,7 +392,7 @@ inline lwl_RbTreeNode * lwl_rbTreePeekFirst(
  *
  * \brief		Pop the first (leftmost) node.
  *
- * \param		pTree 		Pointer to a tree.
+ * \param		pTree		Pointer to a tree.
  *
  * \return		Pointer to the popped node. NULL if the tree was empty.
  *

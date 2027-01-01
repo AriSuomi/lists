@@ -1,8 +1,8 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_mdlList.h
+ * \file	lwl_mdlList.h
  *
- * 	\brief	Header file for the multiple doubly linked lists implementation.
+ * \brief	Header file for the multiple doubly linked lists implementation.
  *
  ******************************************************************************/
 /*
@@ -135,9 +135,9 @@ inline void lwl_mdlListInit(
  * \param		pMdlList	Pointer to list.
  * \param		pNew		Pointer to node that should be inserted.
  * \param		listIdx		The list index. This determines which list should be
- *							used. Higher numbers will be popped first. The value
- *							may not be equal or exceed the listCount supplied to
- *							lwl_mdlListInit().
+ * 							used. Higher numbers will be popped first. The value
+ * 							may not be equal or exceed the listCount supplied to
+ * 							lwl_mdlListInit().
  *
  * \retval		true		The node was inserted successfully.
  * \retval		false		The node could not be inserted.
@@ -235,7 +235,7 @@ inline bool lwl_mdlListRemove(
 	lwl__portAssert(pMdlList != NULL);
 	lwl__portAssert(pNode != NULL);
 
-	/* Get the neighbors before the node is unlinked. */
+	// Get the neighbors before the node is unlinked.
 	lwl_DlListNode * pPrev = lwl_dlListGetPrevLink(&pNode->dlListNode);
 	lwl_DlListNode * pNext = lwl_dlListGetNextLink(&pNode->dlListNode);
 
@@ -265,11 +265,11 @@ inline bool lwl_mdlListRemove(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the first node.
+ * \brief		Peek at the first node.
  *
- * 	\param[in]	pMdlList	Pointer to a list.
+ * \param[in]	pMdlList	Pointer to a list.
  *
- * 	\return		Pointer to the first node. Returns NULL if the list is empty.
+ * \return		Pointer to the first node. Returns NULL if the list is empty.
  *
  ******************************************************************************/
 static inline lwl_MdlListNode * lwl_mdlListPeekFirst(
@@ -295,11 +295,11 @@ static inline lwl_MdlListNode * lwl_mdlListPeekFirst(
 
 /** ****************************************************************************
  *
- * 	\brief		Pop the first node.
+ * \brief		Pop the first node.
  *
- * 	\param		pMdlList	Pointer to a list.
+ * \param		pMdlList	Pointer to a list.
  *
- * 	\return		Pointer to the popped node. NULL if the list was empty.
+ * \return		Pointer to the popped node. NULL if the list was empty.
  *
  ******************************************************************************/
 static inline lwl_MdlListNode * lwl_mdlListPopFirst(
@@ -342,12 +342,12 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 
 /** ****************************************************************************
  *
- * 	\brief		Check if the supplied node is in a list.
+ * \brief		Check if the supplied node is in a list.
  *
- * 	\param[in]	pNode		The node to check.
+ * \param[in]	pNode		The node to check.
  *
- * 	\retval		true		The node is in a list.
- * 	\retval		false		The node is not in a list.
+ * \retval		true		The node is in a list.
+ * \retval		false		The node is not in a list.
  *
  ******************************************************************************/
 inline bool lwl_mdlListIsNodeInList(

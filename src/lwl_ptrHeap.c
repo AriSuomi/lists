@@ -5,8 +5,8 @@
  * \brief	Source file for the heap implementation using pointers.
  *
  * \details	This heap implementation uses nodes linked with pointers instead
- *			of an array. It is slower than the regular array heap but it does
- *			not have a static size.
+ * 			of an array. It is slower than the regular array heap but it does
+ * 			not have a static size.
  *
  ******************************************************************************/
 /*
@@ -180,7 +180,7 @@ static lwl_PtrHeapNode lwl__ptrHeapRootParent;
  *
  * \retval		true		The node was inserted successfully.
  * \retval		false		Could not insert the node. It may already be in a
- *							heap or the heap may be full.
+ * 							heap or the heap may be full.
  *
  ******************************************************************************/
 bool lwl_ptrHeapInsert(
@@ -250,7 +250,7 @@ bool lwl_ptrHeapRemove(
 	bool isInHeap = lwl_ptrHeapIsNodeInHeap(pNode);
 
 	if (pHeap->nodeCount == 0U) {
-		/* The node cannot be in this heap. */
+		// The node cannot be in this heap.
 		isInHeap = false;
 	}
 
@@ -512,7 +512,7 @@ static void lwl__ptrHeapSwapAdjacentNodes(
 
 /** ****************************************************************************
  *
- * \brief	Move a node towards the root until a valid position is found.
+ * \brief		Move a node towards the root until a valid position is found.
  *
  * \param		pHeap		Pointer to the heap.
  * \param		pNode		Pointer to node that should be moved.
@@ -541,7 +541,7 @@ static void lwl__ptrHeapMoveTowardsRoot(
 
 /** ****************************************************************************
  *
- * \brief	Move a node towards the leaves until a valid position is found.
+ * \brief		Move a node towards the leaves until a valid position is found.
  *
  * \param		pHeap		Pointer to the heap.
  * \param		pNode		Pointer to node that should be moved.
@@ -604,7 +604,7 @@ static void lwl__ptrHeapMoveTowardsLeaves(
  * \param[in]	pCmp		Pointer to comparison information.
  *
  * \details		Moves the node up or down in the heap until the heap property
- *				is satisfied.
+ * 				is satisfied.
  *
  * \note		This function is intended for internal heap usage only. It
  * 				should not be called from other code.

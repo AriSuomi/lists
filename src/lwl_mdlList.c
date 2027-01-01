@@ -5,7 +5,7 @@
  * \brief	Source file for the multiple doubly linked lists implementation.
  *
  * \details	This file contains a priority queue implementation using multiple
- *			doubly linked lists.
+ * 			doubly linked lists.
  *
  ******************************************************************************/
 /*

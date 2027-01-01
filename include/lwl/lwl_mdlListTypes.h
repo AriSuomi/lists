@@ -1,8 +1,8 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_mdlListTypes.h
+ * \file	lwl_mdlListTypes.h
  *
- * 	\brief	Header file for the multiple doubly linked list types.
+ * \brief	Header file for the multiple doubly linked list types.
  *
  ******************************************************************************/
 /*

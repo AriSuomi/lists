@@ -1,8 +1,8 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_slList.h
+ * \file	lwl_slList.h
  *
- * 	\brief	Header file for the singly linked list implementation.
+ * \brief	Header file for the singly linked list implementation.
  *
  ******************************************************************************/
 /*
@@ -67,6 +67,9 @@
 ;
 ;-----------------------------------------------------------------------------*/
 
+/**
+ * Forward declaration of type used by each list node.
+ */
 typedef struct lwl__slListNode lwl_SlListNode;
 
 /**
@@ -90,7 +93,7 @@ typedef struct {
  *
  * \param[in]	pNode1	Pointer to the first node. This is the node already in
  * 						the list when inserting new nodes into a list
- * \param[in]	pNode2 	Pointer to the second node. This is the new node when
+ * \param[in]	pNode2	Pointer to the second node. This is the new node when
  * 						inserting new nodes in lists.
  * \param[in]	pParam	Pointer to comparison parameter.
  *
@@ -136,9 +139,9 @@ bool lwl_slListRemove(
 
 /** ****************************************************************************
  *
- * 	\brief		Initialize list node.
+ * \brief		Initialize list node.
  *
- * 	\param[out]	pNode	Pointer to the node.
+ * \param[out]	pNode	Pointer to the node.
  *
  ******************************************************************************/
 inline void lwl_slListNodeInit(
@@ -149,9 +152,9 @@ inline void lwl_slListNodeInit(
 
 /** ****************************************************************************
  *
- * 	\brief		Initialize list.
+ * \brief		Initialize list.
  *
- * 	\param[out]	pList	Pointer to the list.
+ * \param[out]	pList	Pointer to the list.
  *
  ******************************************************************************/
 inline void lwl_slListInit(
@@ -163,11 +166,11 @@ inline void lwl_slListInit(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the last node.
+ * \brief		Peek at the last node.
  *
- * 	\param[in]	pList		Pointer to a list.
+ * \param[in]	pList		Pointer to a list.
  *
- * 	\return		Pointer to the last node. NULL if the list is empty.
+ * \return		Pointer to the last node. NULL if the list is empty.
  *
  ******************************************************************************/
 inline lwl_SlListNode * lwl_slListPeekLast(
@@ -212,12 +215,12 @@ inline void lwl_slListStorePtr(
 
 /** ****************************************************************************
  *
- * 	\brief		Check if the supplied node is in a list.
+ * \brief		Check if the supplied node is in a list.
  *
- * 	\param[in]	pNode		The node to check.
+ * \param[in]	pNode		The node to check.
  *
- * 	\retval		true		The node is in a list.
- * 	\retval		false		The node is not in a list.
+ * \retval		true		The node is in a list.
+ * \retval		false		The node is not in a list.
  *
  ******************************************************************************/
 inline bool lwl_slListIsNodeInList(
@@ -230,7 +233,7 @@ inline bool lwl_slListIsNodeInList(
  *
  * \brief		Push new node to the tail of the list.
  *
- * \param		pList 	Pointer to list.
+ * \param		pList	Pointer to list.
  * \param		pNew	Pointer to the new node.
  *
  * \retval		true	The node was pushed successfully.
@@ -258,11 +261,11 @@ inline bool lwl_slListPushLast(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the first node.
+ * \brief		Peek at the first node.
  *
- * 	\param[in]	pList		Pointer to a list.
+ * \param[in]	pList		Pointer to a list.
  *
- * 	\return		Pointer to the first node. NULL if the list is empty.
+ * \return		Pointer to the first node. NULL if the list is empty.
  *
  ******************************************************************************/
 inline lwl_SlListNode * lwl_slListPeekFirst(
@@ -280,11 +283,11 @@ inline lwl_SlListNode * lwl_slListPeekFirst(
 
 /** ****************************************************************************
  *
- * 	\brief		Pop the first node.
+ * \brief		Pop the first node.
  *
- * 	\param		pList		Pointer to a list.
+ * \param		pList		Pointer to a list.
  *
- * 	\return		Pointer to the popped node. NULL if the list was empty.
+ * \return		Pointer to the popped node. NULL if the list was empty.
  *
  ******************************************************************************/
 inline lwl_SlListNode * lwl_slListPopFirst(

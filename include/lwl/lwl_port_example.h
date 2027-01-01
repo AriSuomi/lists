@@ -1,10 +1,10 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_port_example.h
+ * \file		lwl_port_example.h
  *
- * 	\brief	Example of the LwL porting header file.
+ * \brief		Example of the LwL porting header file.
  *
- * 	\details	The library does not contain the lwl_port.h file that it
+ * \details		The library does not contain the lwl_port.h file that it
  * 				includes. Copy this file to the project that uses the library,
  * 				rename the copy to lwl_port.h and modify it if needed. The
  * 				directory of the copy must be in the include path when compiling
@@ -72,9 +72,9 @@
 ;-----------------------------------------------------------------------------*/
 
 /**
- * Macro for assertions in the list implementations.
+ * \brief	Macro for assertions in the list implementations.
  *
- * \param	expr_		The asserted boolean expression.
+ * \param	expr_	The asserted boolean expression.
  */
 #define lwl__portAssert(expr_) assert(expr_)
 
@@ -124,13 +124,13 @@
 #if defined(__GNUC__) || defined(__clang__)
 /** ****************************************************************************
  *
- * 	\brief		Count leading zeroes from 16-bit value.
+ * \brief		Count leading zeroes from 16-bit value.
  *
- * 	\param		num		The value to count leading zeroes in. Must not be 0.
+ * \param		num		The value to count leading zeroes in. Must not be 0.
  *
- * 	\return 	Number of leading zeroes.
+ * \return		Number of leading zeroes.
  *
- * 	\details	__builtin_clz counts the zeroes in an unsigned int, which is
+ * \details		__builtin_clz counts the zeroes in an unsigned int, which is
  * 				16 bits on targets like AVR and MSP430 and 32 bits on most
  * 				others, so the extra bits of an unsigned int are subtracted.
  *
@@ -148,6 +148,15 @@ static inline uint8_t lwl__portClz16(
 #elif defined(_MSC_VER)
 #	include <intrin.h>
 
+/** ****************************************************************************
+ *
+ * \brief		Count leading zeroes from 16-bit value.
+ *
+ * \param		num		The value to count leading zeroes in. Must not be 0.
+ *
+ * \return		Number of leading zeroes.
+ *
+ ******************************************************************************/
 static __forceinline uint8_t lwl__portClz16(
 	unsigned short num
 ) {
@@ -162,11 +171,11 @@ static __forceinline uint8_t lwl__portClz16(
 #else
 /** ****************************************************************************
  *
- * 	\brief		Count leading zeroes from 16-bit value.
+ * \brief		Count leading zeroes from 16-bit value.
  *
- * 	\param		num		The value to count leading zeroes in. Must not be 0.
+ * \param		num		The value to count leading zeroes in. Must not be 0.
  *
- * 	\return 	Number of leading zeroes.
+ * \return		Number of leading zeroes.
  *
  ******************************************************************************/
 static inline uint8_t lwl__portClz16(
@@ -197,6 +206,6 @@ static inline uint8_t lwl__portClz16(
 
 	return (uint8_t)count;
 }
-#endif
+#endif /* defined(__GNUC__) || defined(__clang__) */
 
 #endif // LWL_PORT_H_INCLUDED

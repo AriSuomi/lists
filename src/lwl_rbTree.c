@@ -364,7 +364,7 @@ static void lwl__rbTreeRotate(
 /** ****************************************************************************
  *
  * \brief		Check if the supplied node is the left or right child of its
- *				parent
+ * 				parent.
  *
  * \param[in]	pNode		Pointer to the node. May be NULL.
  * \param[in]	pParent		Pointer to the parent node.

@@ -1,8 +1,8 @@
 /** ****************************************************************************
  *
- * 	\file	lwl_dlList.h
+ * \file	lwl_dlList.h
  *
- * 	\brief	Header file for the doubly linked list implementation.
+ * \brief	Header file for the doubly linked list implementation.
  *
  ******************************************************************************/
 /*
@@ -67,6 +67,9 @@
 ;
 ;-----------------------------------------------------------------------------*/
 
+/**
+ * Forward declaration of type used by each list node.
+ */
 typedef struct lwl__dlListNode lwl_DlListNode;
 
 /**
@@ -90,7 +93,7 @@ typedef struct {
  *
  * \param	pNode1	Pointer to the first node. This is the node already in the
  * 					list when inserting new nodes into a list
- * \param	pNode2 	Pointer to the second node. This is the new node when
+ * \param	pNode2	Pointer to the second node. This is the new node when
  * 					inserting new nodes in lists.
  * \param	pParam	Pointer to comparison parameter.
  *
@@ -137,11 +140,11 @@ bool lwl_dlListMoveNode(
 
 /** ****************************************************************************
  *
- * 	\brief		Initialize list node.
+ * \brief		Initialize list node.
  *
- * 	\param		pNode	Pointer to the node.
+ * \param		pNode	Pointer to the node.
  *
- * 	\details	Initializes list node members to valid values for a node that
+ * \details		Initializes list node members to valid values for a node that
  * 				has not been added to any list yet.
  *
  ******************************************************************************/
@@ -159,11 +162,11 @@ inline void lwl_dlListNodeInit(
 
 /** ****************************************************************************
  *
- * 	\brief		Initialize list.
+ * \brief		Initialize list.
  *
- * 	\param		pList	Pointer to the list.
+ * \param		pList	Pointer to the list.
  *
- * 	\details	Initializes the list member variables to their initial values.
+ * \details		Initializes the list member variables to their initial values.
  * 				The list is empty after this call.
  *
  ******************************************************************************/
@@ -181,13 +184,13 @@ inline void lwl_dlListInit(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the last node.
+ * \brief		Peek at the last node.
  *
- * 	\param		pList		Pointer to a list.
+ * \param		pList		Pointer to a list.
  *
- * 	\return		Pointer to the last node. NULL if the list is empty.
+ * \return		Pointer to the last node. NULL if the list is empty.
  *
- * 	\details	This function does not modify the list in any way.
+ * \details		This function does not modify the list in any way.
  *
  ******************************************************************************/
 inline lwl_DlListNode * lwl_dlListPeekLast(
@@ -236,18 +239,18 @@ inline void lwl_dlListStorePtr(
 
 /** ****************************************************************************
  *
- * 	\brief		Check if the supplied node is in a list.
+ * \brief		Check if the supplied node is in a list.
  *
- * 	\param		pNode		The node to check.
+ * \param		pNode		The node to check.
  *
- * 	\retval		true		The node is in a list.
- * 	\retval		false		The node is not in a list.
+ * \retval		true		The node is in a list.
+ * \retval		false		The node is not in a list.
  *
  ******************************************************************************/
 inline bool lwl_dlListIsNodeInList(
 	const lwl_DlListNode * pNode
 ) {
-	/* A NULL value is only used for nodes not in a list. */
+	// A NULL value is only used for nodes not in a list.
 	return pNode->pNext != NULL;
 }
 
@@ -287,13 +290,13 @@ inline bool lwl_dlListRemove(
 
 /** ****************************************************************************
  *
- * 	\brief		Pop the last node.
+ * \brief		Pop the last node.
  *
- * 	\param		pList 		Pointer to list.
+ * \param		pList		Pointer to list.
  *
- * 	\return		Pointer to the popped node. NULL if the list was empty.
+ * \return		Pointer to the popped node. NULL if the list was empty.
  *
- * 	\details	The last node is removed from the list and supplied as the
+ * \details		The last node is removed from the list and supplied as the
  * 				return value.
  *
  ******************************************************************************/
@@ -320,11 +323,11 @@ inline lwl_DlListNode * lwl_dlListPopLast(
 
 /** ****************************************************************************
  *
- * 	\brief		Pop the first node.
+ * \brief		Pop the first node.
  *
- * 	\param		pList		Pointer to a list.
+ * \param		pList		Pointer to a list.
  *
- * 	\return		Pointer to the popped node. NULL if the list was empty.
+ * \return		Pointer to the popped node. NULL if the list was empty.
  *
  ******************************************************************************/
 inline lwl_DlListNode * lwl_dlListPopFirst(
@@ -381,11 +384,11 @@ inline void lwl__dlListLink(
 
 /** ****************************************************************************
  *
- * 	\brief		Insert a new node into the list before the specified node.
+ * \brief		Insert a new node into the list before the specified node.
  *
- * 	\param		pListNode	Pointer to node on the list. The new node will be
+ * \param		pListNode	Pointer to node on the list. The new node will be
  * 							inserted before this node.
- * 	\param		pNewNode	Pointer to the node that should be inserted.
+ * \param		pNewNode	Pointer to the node that should be inserted.
  *
  ******************************************************************************/
 inline void lwl_dlListInsertBefore(
@@ -403,7 +406,7 @@ inline void lwl_dlListInsertBefore(
  *
  * \brief		Push new node to the tail of the list.
  *
- * \param		pList 		Pointer to list.
+ * \param		pList		Pointer to list.
  * \param		pNew		Pointer to the new node.
  *
  * \retval		true		The node was pushed successfully.
@@ -427,7 +430,7 @@ inline bool lwl_dlListPushLast(
  *
  * \brief		Push new node to the front of the list.
  *
- * \param		pList 		Pointer to list.
+ * \param		pList		Pointer to list.
  * \param		pNew		Pointer to the new node.
  *
  * \retval		true		The node was pushed successfully.
@@ -449,11 +452,11 @@ inline bool lwl_dlListPushFirst(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the first node.
+ * \brief		Peek at the first node.
  *
- * 	\param		pList		Pointer to a list.
+ * \param		pList		Pointer to a list.
  *
- * 	\return		Pointer to the first node. Returns NULL if the list is empty.
+ * \return		Pointer to the first node. Returns NULL if the list is empty.
  *
  ******************************************************************************/
 inline lwl_DlListNode * lwl_dlListPeekFirst(
@@ -471,15 +474,15 @@ inline lwl_DlListNode * lwl_dlListPeekFirst(
 
 /** ****************************************************************************
  *
- * 	\brief		Peek at the next node in the list.
+ * \brief		Peek at the next node in the list.
  *
- * 	\param		pList		Pointer to the list.
- * 	\param		pNode		Pointer to a list node.
+ * \param		pList		Pointer to the list.
+ * \param		pNode		Pointer to a list node.
  *
- * 	\return		Pointer to the next node. Returns NULL if the supplied node
+ * \return		Pointer to the next node. Returns NULL if the supplied node
  * 				isn't in any list or if it is the last node.
  *
- * 	\details	This function can be used to enumerate all nodes.
+ * \details		This function can be used to enumerate all nodes.
  *
  ******************************************************************************/
 inline lwl_DlListNode * lwl_dlListPeekNext(
@@ -499,14 +502,14 @@ inline lwl_DlListNode * lwl_dlListPeekNext(
 
 /** ****************************************************************************
  *
- * 	\brief		Get the next link of a node without any checks.
+ * \brief		Get the next link of a node without any checks.
  *
- * 	\param[in]	pNode		Pointer to a list node.
+ * \param[in]	pNode		Pointer to a list node.
  *
- * 	\return		The node's next link. This is the list's sentinel if the node
+ * \return		The node's next link. This is the list's sentinel if the node
  * 				is the last node, and NULL if the node isn't in any list.
  *
- * 	\details	Unlike lwl_dlListPeekNext(), this function does not need the
+ * \details		Unlike lwl_dlListPeekNext(), this function does not need the
  * 				list and does not hide the sentinel. Never use the returned
  * 				pointer as a node of the list without checking it.
  *
@@ -521,14 +524,14 @@ inline lwl_DlListNode * lwl_dlListGetNextLink(
 
 /** ****************************************************************************
  *
- * 	\brief		Get the previous link of a node without any checks.
+ * \brief		Get the previous link of a node without any checks.
  *
- * 	\param[in]	pNode		Pointer to a list node.
+ * \param[in]	pNode		Pointer to a list node.
  *
- * 	\return		The node's previous link. This is the list's sentinel if the
+ * \return		The node's previous link. This is the list's sentinel if the
  * 				node is the first node, and NULL if the node isn't in any list.
  *
- * 	\details	Never use the returned pointer as a node of the list without
+ * \details		Never use the returned pointer as a node of the list without
  * 				checking it.
  *
  ******************************************************************************/

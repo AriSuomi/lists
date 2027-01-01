@@ -160,7 +160,7 @@ bool lwl_heapInsert(
 	lwl_HeapNode *		pNew,
 	const lwl_HeapCmp * pCmp
 ) {
-	/* A node in any heap, not only in this one, must not be inserted */
+	// A node in any heap, not only in this one, must not be inserted.
 	bool okToInsert = (pNew->heapIdx == LWL__HEAP_INV_IDX);
 
 	if (pHeap->nodeCount == pHeap->arraySize) {
