@@ -94,6 +94,12 @@ extern inline bool lwl_mdlListInsert(
 	uint8_t			  listIdx
 );
 
+extern inline void lwl_mdlListInsertNew(
+	lwl_MdlList *	  pMdlList,
+	lwl_MdlListNode * pNew,
+	uint8_t			  listIdx
+);
+
 extern inline bool lwl_mdlListRemove(
 	lwl_MdlList *	  pMdlList,
 	lwl_MdlListNode * pNode

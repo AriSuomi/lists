@@ -176,6 +176,40 @@ inline bool lwl_mdlListInsert(
 
 /** ****************************************************************************
  *
+ * \brief		Insert a node that is known to not be in any list.
+ *
+ * \param		pMdlList	Pointer to list.
+ * \param[out]	pNew		Pointer to node that should be inserted. It does not
+ * 							have to be initialized.
+ * \param		listIdx		The list index. See lwl_mdlListInsert().
+ *
+ * \details		This is a lighter operation than lwl_mdlListNodeInit() followed
+ * 				by lwl_mdlListInsert(), because it does not check if the node is
+ * 				already in a list. The list index is only checked with an
+ * 				assert.
+ *
+ * \note		The lists are corrupted if the node already is in a list.
+ *
+ ******************************************************************************/
+inline void lwl_mdlListInsertNew(
+	lwl_MdlList *	  pMdlList,
+	lwl_MdlListNode * pNew,
+	uint8_t			  listIdx
+) {
+	lwl__portAssert(pMdlList != NULL);
+	lwl__portAssert(pNew != NULL);
+	lwl__portAssert(listIdx < LWL__MDLLIST_MAX_LISTS);
+
+	lwl_dlListInsertBefore(
+		&pMdlList->pLists[listIdx].sentinel,
+		&pNew->dlListNode
+	);
+
+	pMdlList->listMap |= (uint16_t)((uint16_t)1U << listIdx);
+}
+
+/** ****************************************************************************
+ *
  * \brief		Quickly store a node pointer to the list.
  *
  * \param		pMdlList	Pointer to list.
@@ -270,6 +304,29 @@ inline bool lwl_mdlListRemove(
 
 /** ****************************************************************************
  *
+ * \brief		Check if any list starting from the supplied index has nodes.
+ *
+ * \param[in]	pMdlList	Pointer to a list.
+ * \param		minListIdx	The lowest list index to check. Must be a value from
+ * 							0 to 15.
+ *
+ * \retval		true		There is a node in the list with the supplied index
+ * 							or in a list with a higher index.
+ * \retval		false		There are no nodes in these lists.
+ *
+ ******************************************************************************/
+static inline bool lwl_mdlListHasNodes(
+	const lwl_MdlList * pMdlList,
+	uint8_t				minListIdx
+) {
+	lwl__portAssert(pMdlList != NULL);
+	lwl__portAssert(minListIdx < LWL__MDLLIST_MAX_LISTS);
+
+	return (pMdlList->listMap >> minListIdx) != 0U;
+}
+
+/** ****************************************************************************
+ *
  * \brief		Peek at the first node.
  *
  * \param[in]	pMdlList	Pointer to a list.
@@ -323,18 +380,22 @@ static inline lwl_MdlListNode * lwl_mdlListPopFirst(
 		lwl_DlList * pList = &pMdlList->pLists[listIdx];
 
 		/*
-		 * The list becomes empty if the first node is followed by the
-		 * sentinel. Check it before popping, so that the links are read only
-		 * once.
+		 * The list map shows that this list has at least one node. The first
+		 * node can be unlinked without checking if the list is empty.
 		 */
-		const lwl_DlListNode * pFirst = lwl_dlListGetNextLink(&pList->sentinel);
-		const lwl_DlListNode * pSecond = lwl_dlListGetNextLink(pFirst);
+		lwl_DlListNode * pFirst = lwl_dlListGetNextLink(&pList->sentinel);
+		lwl__portAssert(pFirst != &pList->sentinel);
 
-		bool isLast = (pSecond == &pList->sentinel);
+		lwl_DlListNode * pSecond = lwl_dlListGetNextLink(pFirst);
+		pSecond->pPrev = &pList->sentinel;
+		pList->sentinel.pNext = pSecond;
 
-		pNode = (lwl_MdlListNode *)lwl_dlListPopFirst(pList);
+		// Mark that the node is not in any list anymore.
+		lwl_dlListNodeInit(pFirst);
 
-		if (isLast) {
+		pNode = (lwl_MdlListNode *)pFirst;
+
+		if (pSecond == &pList->sentinel) {
 			/*
 			 * The last node was popped from this list. Clear the bit in the
 			 * list map.
